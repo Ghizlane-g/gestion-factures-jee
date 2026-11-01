@@ -1,47 +1,49 @@
 package com.gestionfactures.model;
 
-import java.math.BigDecimal;
-import java.time.LocalDate;
+import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
 
+@Entity // Indique que cette classe est une entité Hibernate
+@Table(name = "factures") // Nom de la table dans MySQL
 public class Facture {
 
+    @Id // Clé primaire
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    // MySQL génère automatiquement l'identifiant
     private Long id;
-    private LocalDate date;
 
+    private String date;
+    private double montant;
+
+    // Plusieurs factures peuvent appartenir à un seul client
+    @ManyToOne
+    @JoinColumn(name = "client_id")
+    // Clé étrangère dans la table factures
     private Client client;
 
+    // Plusieurs factures peuvent être créées par un seul employé
+    @ManyToOne
+    @JoinColumn(name = "employe_id")
+    // Clé étrangère qui référence employe.id
+    private Employe employe;
+
+    // Une facture peut contenir plusieurs lignes
+    @OneToMany(mappedBy = "facture")
+    // La relation est gérée par l'attribut facture dans LigneFacture
     private List<LigneFacture> lignes = new ArrayList<>();
 
-    // Constructeur vide
+    // Constructeur vide obligatoire pour Hibernate
     public Facture() {
     }
 
     // Constructeur avec paramètres
-    public Facture(LocalDate date, Client client) {
+    public Facture(String date, double montant) {
         this.date = date;
-        this.client = client;
+        this.montant = montant;
     }
 
-    // Ajouter une ligne à la facture
-    public void ajouterLigne(LigneFacture ligne) {
-        lignes.add(ligne);
-        ligne.setFacture(this);
-    }
-
-    // Calculer le montant total de la facture
-    public BigDecimal getTotal() {
-        BigDecimal total = BigDecimal.ZERO;
-
-        for (LigneFacture ligne : lignes) {
-            total = total.add(ligne.getSousTotal());
-        }
-
-        return total;
-    }
-
-    // Getters et Setters
+    // Getters et setters
     public Long getId() {
         return id;
     }
@@ -50,12 +52,20 @@ public class Facture {
         this.id = id;
     }
 
-    public LocalDate getDate() {
+    public String getDate() {
         return date;
     }
 
-    public void setDate(LocalDate date) {
+    public void setDate(String date) {
         this.date = date;
+    }
+
+    public double getMontant() {
+        return montant;
+    }
+
+    public void setMontant(double montant) {
+        this.montant = montant;
     }
 
     public Client getClient() {
@@ -66,12 +76,15 @@ public class Facture {
         this.client = client;
     }
 
+    public Employe getEmploye() {
+        return employe;
+    }
+
+    public void setEmploye(Employe employe) {
+        this.employe = employe;
+    }
+
     public List<LigneFacture> getLignes() {
         return lignes;
     }
-
-    public void setLignes(List<LigneFacture> lignes) {
-        this.lignes = lignes;
-    }
 }
-

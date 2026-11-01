@@ -1,33 +1,39 @@
 package com.gestionfactures.model;
-import java.math.BigDecimal;
 
+import jakarta.persistence.*;
+
+@Entity // Entité gérée par Hibernate
+@Table(name = "lignes_facture") // Nom de la table MySQL
 public class LigneFacture {
 
+    @Id // Clé primaire
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    // Génération automatique de l'identifiant
     private Long id;
+
     private String designation;
     private int quantite;
-    private BigDecimal prixUnitaire;
+    private double prixUnitaire;
 
+    // Plusieurs lignes peuvent appartenir à une seule facture
+    @ManyToOne
+    @JoinColumn(name = "facture_id")
+    // Clé étrangère dans la table lignes_facture
     private Facture facture;
 
-    // Constructeur vide
+    // Constructeur vide obligatoire pour Hibernate
     public LigneFacture() {
     }
 
     // Constructeur avec paramètres
     public LigneFacture(String designation, int quantite,
-                        BigDecimal prixUnitaire) {
+                        double prixUnitaire) {
         this.designation = designation;
         this.quantite = quantite;
         this.prixUnitaire = prixUnitaire;
     }
 
-    // Calcul du sous-total
-    public BigDecimal getSousTotal() {
-        return prixUnitaire.multiply(BigDecimal.valueOf(quantite));
-    }
-
-    // Getters et Setters
+    // Getters et setters
     public Long getId() {
         return id;
     }
@@ -52,11 +58,11 @@ public class LigneFacture {
         this.quantite = quantite;
     }
 
-    public BigDecimal getPrixUnitaire() {
+    public double getPrixUnitaire() {
         return prixUnitaire;
     }
 
-    public void setPrixUnitaire(BigDecimal prixUnitaire) {
+    public void setPrixUnitaire(double prixUnitaire) {
         this.prixUnitaire = prixUnitaire;
     }
 
@@ -68,4 +74,3 @@ public class LigneFacture {
         this.facture = facture;
     }
 }
-
