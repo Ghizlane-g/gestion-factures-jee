@@ -1,4 +1,3 @@
-
 package com.gestionfactures.controller;
 
 import jakarta.servlet.ServletException;
@@ -20,7 +19,13 @@ public class ClientServlet extends HttpServlet {
         response.setContentType("text/html;charset=UTF-8");
 
         response.getWriter().println(
-                "<h1>Bienvenue dans la gestion des clients</h1>"
+                "<!DOCTYPE html>" +
+                        "<html>" +
+                        "<head><title>Gestion des clients</title></head>" +
+                        "<body>" +
+                        "<h1>Bienvenue dans la gestion des clients</h1>" +
+                        "</body>" +
+                        "</html>"
         );
     }
 }
