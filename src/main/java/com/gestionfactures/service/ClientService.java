@@ -36,10 +36,7 @@ public class ClientService {
         clientDAO.ajouter(client);
     }
 
-    // Afficher tous les clients
-    public List<Client> afficherClients() {
-        return clientDAO.getAll();
-    }
+
 
     // Chercher un client par ID
     public Client chercherClient(Long id) {
