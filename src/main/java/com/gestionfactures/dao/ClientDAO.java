@@ -34,6 +34,22 @@ public class ClientDAO {
             e.printStackTrace();
         }
     }
+      //Chercher par email
+    public boolean existsByEmail(String email) {
+
+        try (Session session = HibernateUtil
+                .getSessionFactory().openSession()) {
+
+            Long count = session.createQuery(
+                            "SELECT COUNT(c) FROM Client c WHERE c.email = :email",
+                            Long.class
+                    )
+                    .setParameter("email", email)
+                    .uniqueResult();
+
+            return count > 0;
+        }
+    }
 
     // 2. Chercher un client par son ID
     public Client chercherParId(Long id) {
@@ -78,6 +94,25 @@ public class ClientDAO {
             }
 
             e.printStackTrace();
+        }
+    }
+
+    // chercher par email et id
+    public boolean existsByEmailExceptId(String email, Long id) {
+
+        try (Session session = HibernateUtil
+                .getSessionFactory().openSession()) {
+
+            Long count = session.createQuery(
+                            "SELECT COUNT(c) FROM Client c " +
+                                    "WHERE c.email = :email AND c.id != :id",
+                            Long.class
+                    )
+                    .setParameter("email", email)
+                    .setParameter("id", id)
+                    .uniqueResult();
+
+            return count > 0;
         }
     }
 
