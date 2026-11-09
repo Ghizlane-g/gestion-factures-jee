@@ -60,9 +60,9 @@ public class ClientService {
     // 2. CHERCHER UN CLIENT PAR ID
     // ==========================================
 
-    public Client chercherClient(Long id) {
+    public Client chercherClient(int id) {
 
-        if (id == null || id <= 0) {
+        if (id == 0|| id <= 0) {
             throw new IllegalArgumentException(
                     "Identifiant invalide");
         }
@@ -90,7 +90,7 @@ public class ClientService {
         }
 
         // Vérifier l'identifiant
-        if (client.getId() == null || client.getId() <= 0) {
+        if (client.getId() == 0 || client.getId() <= 0) {
             throw new IllegalArgumentException(
                     "Identifiant invalide");
         }
@@ -114,7 +114,7 @@ public class ClientService {
 
         // Vérifier si l'email est utilisé par un autre client
         if (clientDAO.existsByEmailExceptId(
-                client.getEmail().trim(), client.getId())) {
+                client.getEmail().trim(),  client.getId())) {
 
             throw new IllegalArgumentException(
                     "Cet email est déjà utilisé par un autre client");
@@ -132,9 +132,9 @@ public class ClientService {
     // 4. SUPPRIMER UN CLIENT
     // ==========================================
 
-    public void supprimerClient(Long id) {
+    public void supprimerClient(int id) {
 
-        if (id == null || id <= 0) {
+        if (id == 0 || id <= 0) {
             throw new IllegalArgumentException(
                     "Identifiant invalide");
         }

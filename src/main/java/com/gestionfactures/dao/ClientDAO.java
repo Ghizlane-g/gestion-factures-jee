@@ -52,7 +52,7 @@ public class ClientDAO {
     }
 
     // 2. Chercher un client par son ID
-    public Client chercherParId(Long id) {
+    public Client chercherParId(int id) {
 
         try (Session session = HibernateUtil
                 .getSessionFactory().openSession()) {
@@ -98,7 +98,7 @@ public class ClientDAO {
     }
 
     // chercher par email et id
-    public boolean existsByEmailExceptId(String email, Long id) {
+    public boolean existsByEmailExceptId(String email,int id) {
 
         try (Session session = HibernateUtil
                 .getSessionFactory().openSession()) {
@@ -117,7 +117,7 @@ public class ClientDAO {
     }
 
     // 5. Supprimer un client
-    public void supprimer(Long id) {
+    public void supprimer(int id) {
 
         Transaction transaction = null;
 

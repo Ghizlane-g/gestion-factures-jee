@@ -32,7 +32,7 @@ public class FactureService {
 
         // Vérifier le client associé
         if (facture.getClient() == null ||
-                facture.getClient().getId() == null ||
+                facture.getClient().getId() == 0 ||
                 facture.getClient().getId() <= 0) {
 
             throw new IllegalArgumentException(
@@ -105,7 +105,7 @@ public class FactureService {
 
         // Vérifier le client
         if (facture.getClient() == null ||
-                facture.getClient().getId() == null ||
+                facture.getClient().getId() == 0 ||
                 facture.getClient().getId() <= 0) {
 
             throw new IllegalArgumentException(
