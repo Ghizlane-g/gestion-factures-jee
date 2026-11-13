@@ -1,49 +1,60 @@
+
 package com.gestionfactures.model;
 
 import jakarta.persistence.*;
+
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
-@Entity // Indique que cette classe est une entité Hibernate
-@Table(name = "factures") // Nom de la table dans MySQL
+@Entity
+@Table(name = "factures")
 public class Facture {
 
-    @Id // Clé primaire
+    // Identifiant généré automatiquement par MySQL
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    // MySQL génère automatiquement l'identifiant
     private Long id;
 
-    private String date;
+    // Date de création de la facture
+    private Date date;
+
+    // Montant total de la facture
     private double montant;
 
-    // Plusieurs factures peuvent appartenir à un seul client
+    // Plusieurs factures peuvent appartenir à un client
     @ManyToOne
     @JoinColumn(name = "client_id")
-    // Clé étrangère dans la table factures
     private Client client;
 
-    // Plusieurs factures peuvent être créées par un seul employé
+    // Plusieurs factures peuvent être créées par un employé
     @ManyToOne
     @JoinColumn(name = "employe_id")
-    // Clé étrangère qui référence employe.id
     private Employe employe;
 
-    // Une facture peut contenir plusieurs lignes
-    @OneToMany(mappedBy = "facture")
-    // La relation est gérée par l'attribut facture dans LigneFacture
+    // Une facture contient plusieurs lignes
+    @OneToMany(
+            mappedBy = "facture",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
     private List<LigneFacture> lignes = new ArrayList<>();
+
 
     // Constructeur vide obligatoire pour Hibernate
     public Facture() {
     }
 
+
     // Constructeur avec paramètres
-    public Facture(String date, double montant) {
+    public Facture(Date date, double montant) {
         this.date = date;
         this.montant = montant;
     }
 
-    // Getters et setters
+
+    // GETTERS ET SETTERS
+
     public Long getId() {
         return id;
     }
@@ -52,11 +63,11 @@ public class Facture {
         this.id = id;
     }
 
-    public String getDate() {
+    public Date getDate() {
         return date;
     }
 
-    public void setDate(String date) {
+    public void setDate(Date date) {
         this.date = date;
     }
 
@@ -87,4 +98,28 @@ public class Facture {
     public List<LigneFacture> getLignes() {
         return lignes;
     }
+
+    public void setLignes(List<LigneFacture> lignes) {
+        this.lignes = lignes;
+    }
+
+
+    // Ajouter une ligne à la facture
+    public void ajouterLigne(LigneFacture ligne) {
+
+        lignes.add(ligne);
+
+        // Associer la ligne à cette facture
+        ligne.setFacture(this);
+    }
+
+
+    // Supprimer une ligne de la facture
+    public void supprimerLigne(LigneFacture ligne) {
+
+        lignes.remove(ligne);
+
+        ligne.setFacture(null);
+    }
+
 }
