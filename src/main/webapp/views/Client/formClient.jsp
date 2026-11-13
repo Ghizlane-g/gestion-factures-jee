@@ -1,5 +1,5 @@
-
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page isELIgnored="false" %>
 <%@ page import="com.gestionfactures.model.Client" %>
 
 <%
@@ -8,75 +8,17 @@
     boolean modification = (client != null);
 
     String action = modification ? "update" : "save";
+
+    String pageTitle = modification ? "Modifier un client" : "Ajouter un client";
+    String active = "clients";
 %>
+<%@ include file="/includes/header.jspf" %>
 
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title><%= modification ? "Modifier un client" : "Ajouter un client" %></title>
+<div class="card" style="max-width: 560px; margin: auto;">
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f5f6fa;
-            margin: 30px;
-        }
-
-        .container {
-            width: 450px;
-            margin: auto;
-            background: white;
-            padding: 25px;
-            border-radius: 8px;
-        }
-
-        h1 {
-            color: #2c3e50;
-            text-align: center;
-        }
-
-        label {
-            display: block;
-            margin-top: 15px;
-        }
-
-        input {
-            width: 100%;
-            padding: 9px;
-            margin-top: 5px;
-            box-sizing: border-box;
-        }
-
-        button, a {
-            display: inline-block;
-            margin-top: 20px;
-            padding: 10px 15px;
-            border: none;
-            border-radius: 5px;
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        button {
-            background-color: #27ae60;
-            color: white;
-        }
-
-        a {
-            background-color: #7f8c8d;
-            color: white;
-        }
-    </style>
-</head>
-
-<body>
-
-<div class="container">
-
-    <h1>
-        <%= modification ? "Modifier un client" : "Ajouter un client" %>
-    </h1>
+    <div class="card-head">
+        <h1><%= pageTitle %></h1>
+    </div>
 
     <form action="<%= request.getContextPath() %>/clients" method="post">
 
@@ -86,40 +28,52 @@
             <input type="hidden" name="id" value="<%= client.getId() %>">
         <% } %>
 
-        <label>Nom :</label>
-        <input type="text" name="nom"
-               value="<%= modification ? client.getNom() : "" %>"
-               required>
+        <div style="margin-bottom:16px;">
+            <label>Nom :</label>
+            <input type="text" name="nom"
+                   value="<%= modification ? client.getNom() : "" %>"
+                   required>
+        </div>
 
-        <label>Prénom :</label>
-        <input type="text" name="prenom"
-               value="<%= modification ? client.getPrenom() : "" %>"
-               required>
+        <div style="margin-bottom:16px;">
+            <label>Prénom :</label>
+            <input type="text" name="prenom"
+                   value="<%= modification ? client.getPrenom() : "" %>"
+                   required>
+        </div>
 
-        <label>Email :</label>
-        <input type="email" name="email"
-               value="<%= modification ? client.getEmail() : "" %>"
-               required>
+        <div style="margin-bottom:16px;">
+            <label>Email :</label>
+            <input type="email" name="email"
+                   value="<%= modification ? client.getEmail() : "" %>"
+                   required>
+        </div>
 
-        <label>Téléphone :</label>
-        <input type="text" name="telephone"
-               value="<%= modification ? client.getTelephone() : "" %>">
+        <div style="margin-bottom:16px;">
+            <label>Téléphone :</label>
+            <input type="text" name="telephone"
+                   value="<%= modification ? client.getTelephone() : "" %>">
+        </div>
 
-        <label>Adresse :</label>
-        <input type="text" name="adresse"
-               value="<%= modification ? client.getAdresse() : "" %>">
+        <div style="margin-bottom:22px;">
+            <label>Adresse :</label>
+            <input type="text" name="adresse"
+                   value="<%= modification ? client.getAdresse() : "" %>">
+        </div>
 
-        <button type="submit">
-            <%= modification ? "Enregistrer les modifications" : "Ajouter" %>
-        </button>
+        <div style="display:flex; gap:10px;">
+            <button type="submit" class="btn btn-success">
+                <%= modification ? "Enregistrer les modifications" : "Ajouter" %>
+            </button>
 
-        <a href="<%= request.getContextPath() %>/clients">
-            Annuler
-        </a>
+            <a class="btn btn-grey"
+               href="<%= request.getContextPath() %>/clients">
+                Annuler
+            </a>
+        </div>
 
     </form>
 
 </div>
 
-</body>
-</html>
+<%@ include file="/includes/footer.jspf" %>

@@ -1,4 +1,6 @@
+
 package com.gestionfactures.controller;
+
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
@@ -20,14 +22,15 @@ import com.gestionfactures.model.Employe;
 import com.gestionfactures.service.FactureService;
 import com.gestionfactures.service.ClientService;
 
-
 @WebServlet("/factures")
 public class FactureServlet extends HttpServlet {
 
     private FactureService factureService;
     private ClientService clientService;
 
+    // ==========================================
     // INITIALISATION
+    // ==========================================
 
     @Override
     public void init() throws ServletException {
@@ -37,6 +40,29 @@ public class FactureServlet extends HttpServlet {
 
     }
 
+    // ==========================================
+    // VERIFIER LA CONNEXION
+    // ==========================================
+
+    private boolean verifierConnexion(
+            HttpServletRequest request,
+            HttpServletResponse response)
+            throws IOException {
+
+        HttpSession session = request.getSession(false);
+
+        if (session == null ||
+                session.getAttribute("employe") == null) {
+
+            response.sendRedirect(
+                    request.getContextPath() + "/login"
+            );
+
+            return false;
+        }
+
+        return true;
+    }
 
     // ==========================================
     // DO GET : LIST / NEW / EDIT
@@ -47,11 +73,16 @@ public class FactureServlet extends HttpServlet {
                          HttpServletResponse response)
             throws ServletException, IOException {
 
+        // Protection de toutes les actions GET
+        if (!verifierConnexion(request, response)) {
+            return;
+        }
+
         String action = request.getParameter("action");
 
         try {
 
-            // 1. AFFICHER LA LISTE DES FACTURES
+            // 1. AFFICHER LA LISTE
 
             if (action == null || action.equals("list")) {
 
@@ -65,7 +96,6 @@ public class FactureServlet extends HttpServlet {
                 ).forward(request, response);
 
             }
-
 
             // 2. NOUVELLE FACTURE
 
@@ -81,7 +111,6 @@ public class FactureServlet extends HttpServlet {
                 ).forward(request, response);
 
             }
-
 
             // 3. MODIFIER UNE FACTURE
 
@@ -115,7 +144,6 @@ public class FactureServlet extends HttpServlet {
 
             }
 
-
             else {
 
                 response.sendError(
@@ -131,9 +159,7 @@ public class FactureServlet extends HttpServlet {
             );
 
         }
-
     }
-
 
     // ==========================================
     // DO POST : SAVE / UPDATE / DELETE
@@ -143,6 +169,11 @@ public class FactureServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request,
                           HttpServletResponse response)
             throws ServletException, IOException {
+
+        // Protection de toutes les actions POST
+        if (!verifierConnexion(request, response)) {
+            return;
+        }
 
         request.setCharacterEncoding("UTF-8");
 
@@ -159,7 +190,6 @@ public class FactureServlet extends HttpServlet {
                 factureService.ajouterFacture(facture);
 
             }
-
 
             // 2. MODIFIER UNE FACTURE
 
@@ -186,7 +216,6 @@ public class FactureServlet extends HttpServlet {
 
             }
 
-
             // 3. SUPPRIMER UNE FACTURE
 
             else if ("delete".equals(action)) {
@@ -206,7 +235,6 @@ public class FactureServlet extends HttpServlet {
 
             }
 
-
             else {
 
                 response.sendError(
@@ -215,16 +243,13 @@ public class FactureServlet extends HttpServlet {
                 );
 
                 return;
-
             }
 
-
-            // Retourner à la liste des factures
+            // RETOUR A LA LISTE
 
             response.sendRedirect(
                     request.getContextPath() + "/factures"
             );
-
 
         } catch (Exception e) {
 
@@ -233,9 +258,7 @@ public class FactureServlet extends HttpServlet {
             );
 
         }
-
     }
-
 
     // ==========================================
     // CREER UNE FACTURE
@@ -249,18 +272,16 @@ public class FactureServlet extends HttpServlet {
         remplirFacture(facture, request);
 
         return facture;
-
     }
-
 
     // ==========================================
     // REMPLIR LA FACTURE
     // ==========================================
 
-    private void remplirFacture(Facture facture,
-                                HttpServletRequest request)
+    private void remplirFacture(
+            Facture facture,
+            HttpServletRequest request)
             throws Exception {
-
 
         // 1. RECUPERER LA DATE
 
@@ -279,7 +300,6 @@ public class FactureServlet extends HttpServlet {
 
         facture.setDate(date);
 
-
         // 2. RECUPERER LE CLIENT
 
         String clientIdString =
@@ -291,7 +311,6 @@ public class FactureServlet extends HttpServlet {
 
         int clientId = Integer.parseInt(clientIdString);
 
-        // Adapté à une méthode chercherParId(int)
         Client client = clientService.chercherClient(clientId);
 
         if (client == null) {
@@ -299,7 +318,6 @@ public class FactureServlet extends HttpServlet {
         }
 
         facture.setClient(client);
-
 
         // 3. RECUPERER L'EMPLOYE CONNECTE
 
@@ -311,11 +329,10 @@ public class FactureServlet extends HttpServlet {
             throw new Exception("Employé non connecté");
         }
 
-        Employe employe = (Employe)
-                session.getAttribute("employe");
+        Employe employe =
+                (Employe) session.getAttribute("employe");
 
         facture.setEmploye(employe);
-
 
         // 4. RECUPERER LES LIGNES
 
@@ -328,7 +345,6 @@ public class FactureServlet extends HttpServlet {
         String[] prixUnitaires =
                 request.getParameterValues("prixUnitaire");
 
-
         if (designations == null ||
                 quantites == null ||
                 prixUnitaires == null ||
@@ -340,15 +356,12 @@ public class FactureServlet extends HttpServlet {
 
         }
 
-
         // 5. INITIALISER LE MONTANT TOTAL
 
         BigDecimal montantTotal = BigDecimal.ZERO;
 
-
-        // Supprimer les anciennes lignes en cas de modification
+        // Supprimer les anciennes lignes lors d'une modification
         facture.getLignes().clear();
-
 
         // 6. PARCOURIR LES LIGNES
 
@@ -356,14 +369,18 @@ public class FactureServlet extends HttpServlet {
 
             String designation = designations[i].trim();
 
-            int quantite = Integer.parseInt(
-                    quantites[i]
-            );
+            if (quantites[i] == null ||
+                    quantites[i].isBlank() ||
+                    prixUnitaires[i] == null ||
+                    prixUnitaires[i].isBlank()) {
 
-            BigDecimal prixUnitaire = new BigDecimal(
-                    prixUnitaires[i]
-            );
+                throw new Exception("Quantité ou prix manquant");
+            }
 
+            int quantite = Integer.parseInt(quantites[i]);
+
+            BigDecimal prixUnitaire =
+                    new BigDecimal(prixUnitaires[i]);
 
             // Vérifier la désignation
 
@@ -373,7 +390,6 @@ public class FactureServlet extends HttpServlet {
                 );
             }
 
-
             // Vérifier la quantité
 
             if (quantite <= 0) {
@@ -382,7 +398,6 @@ public class FactureServlet extends HttpServlet {
                 );
             }
 
-
             // Vérifier le prix
 
             if (prixUnitaire.compareTo(BigDecimal.ZERO) <= 0) {
@@ -390,7 +405,6 @@ public class FactureServlet extends HttpServlet {
                         "Le prix unitaire doit être positif"
                 );
             }
-
 
             // Calculer le sous-total
 
@@ -401,7 +415,6 @@ public class FactureServlet extends HttpServlet {
 
             montantTotal = montantTotal.add(sousTotal);
 
-
             // Créer une ligne
 
             LigneFacture ligne = new LigneFacture(
@@ -410,12 +423,11 @@ public class FactureServlet extends HttpServlet {
                     prixUnitaire
             );
 
-
             // Ajouter la ligne à la facture
+
             facture.ajouterLigne(ligne);
 
         }
-
 
         // 7. AFFECTER LE MONTANT TOTAL
 
@@ -424,5 +436,4 @@ public class FactureServlet extends HttpServlet {
         );
 
     }
-
 }

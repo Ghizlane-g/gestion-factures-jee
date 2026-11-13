@@ -2,6 +2,6 @@
 
 <%
     response.sendRedirect(
-        request.getContextPath() + "/clients"
+        request.getContextPath() + "/login"
     );
 %>

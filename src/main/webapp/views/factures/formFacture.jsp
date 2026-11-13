@@ -1,124 +1,31 @@
-
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ page isELIgnored="false" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title>Créer une facture</title>
+<%
+    String pageTitle = "Créer une Facture";
+    String active = "factures";
+%>
+<%@ include file="/includes/header.jspf" %>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f3f6fc;
-            margin: 0;
-            padding: 30px;
-            color: #26354a;
-        }
+<style>
+    .form-row { display: flex; gap: 24px; margin-bottom: 24px; }
+    .form-row .field { flex: 1; }
+    .lignes-table th, .lignes-table td { text-align: center; }
+    .lignes-table td { padding: 8px; }
+    .total-box {
+        text-align: right;
+        font-size: 20px;
+        font-weight: bold;
+        color: var(--navy);
+        margin: 24px 0;
+        padding-top: 16px;
+        border-top: 2px solid var(--border);
+    }
+    .section-title { margin: 0 0 14px; font-size: 16px; color: var(--navy); }
+</style>
 
-        .container {
-            max-width: 1050px;
-            margin: auto;
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px rgba(0,0,0,.08);
-        }
-
-        h1, h2 {
-            color: #19345c;
-        }
-
-        .form-group {
-            display: flex;
-            gap: 25px;
-            margin-bottom: 25px;
-        }
-
-        .field {
-            flex: 1;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: bold;
-        }
-
-        input, select {
-            width: 100%;
-            padding: 11px;
-            border: 1px solid #ccd5e0;
-            border-radius: 6px;
-            box-sizing: border-box;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 15px;
-        }
-
-        th, td {
-            border: 1px solid #e0e5ed;
-            padding: 10px;
-            text-align: center;
-        }
-
-        th {
-            background: #19345c;
-            color: white;
-        }
-
-        .total {
-            text-align: right;
-            font-size: 20px;
-            font-weight: bold;
-            margin: 25px 0;
-        }
-
-        button {
-            padding: 11px 18px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            color: white;
-        }
-
-        .add {
-            background: #0d6efd;
-        }
-
-        .save {
-            background: #198754;
-        }
-
-        .cancel {
-            background: #6c757d;
-            text-decoration: none;
-            color: white;
-            padding: 11px 18px;
-            border-radius: 6px;
-        }
-
-        .delete {
-            background: #dc3545;
-        }
-
-        .actions {
-            display: flex;
-            gap: 10px;
-        }
-    </style>
-</head>
-
-<body>
-
-<div class="container">
-
-    <h1>Créer une facture</h1>
+<div class="card">
 
     <form action="<%= request.getContextPath() %>/factures"
           method="post"
@@ -126,11 +33,9 @@
 
         <input type="hidden" name="action" value="save">
 
-        <!-- INFORMATIONS DE LA FACTURE -->
+        <h3 class="section-title">Informations générales</h3>
 
-        <h2>Informations générales</h2>
-
-        <div class="form-group">
+        <div class="form-row">
 
             <div class="field">
                 <label>Client :</label>
@@ -148,20 +53,14 @@
 
             <div class="field">
                 <label>Date de facture :</label>
-
-                <input type="date"
-                       name="date"
-                       id="dateFacture"
-                       required>
+                <input type="date" name="date" id="dateFacture" required>
             </div>
 
         </div>
 
-        <!-- LIGNES DE FACTURE -->
+        <h3 class="section-title">Lignes de facture</h3>
 
-        <h2>Lignes de facture</h2>
-
-        <table>
+        <table class="lignes-table">
 
             <thead>
                 <tr>
@@ -178,39 +77,25 @@
                 <tr class="ligne">
 
                     <td>
-                        <input type="text"
-                               name="designation"
-                               placeholder="Produit / Service"
-                               required>
+                        <input type="text" name="designation"
+                               placeholder="Produit / Service" required>
                     </td>
 
                     <td>
-                        <input type="number"
-                               name="quantite"
-                               class="quantite"
-                               min="1"
-                               value="1"
-                               required>
+                        <input type="number" name="quantite" class="quantite"
+                               min="1" value="1" required>
                     </td>
 
                     <td>
-                        <input type="number"
-                               name="prixUnitaire"
-                               class="prix"
-                               min="0.01"
-                               step="0.01"
-                               placeholder="0.00"
-                               required>
+                        <input type="number" name="prixUnitaire" class="prix"
+                               min="0.01" step="0.01" placeholder="0.00" required>
                     </td>
 
                     <td class="sousTotal">0.00 DH</td>
 
                     <td>
-                        <button type="button"
-                                class="delete"
-                                onclick="supprimerLigne(this)">
-                            X
-                        </button>
+                        <button type="button" class="btn btn-danger btn-sm"
+                                onclick="supprimerLigne(this)">X</button>
                     </td>
 
                 </tr>
@@ -219,33 +104,25 @@
 
         </table>
 
-        <br>
+        <div style="margin-top:16px;">
+            <button type="button" class="btn btn-primary" onclick="ajouterLigne()">
+                + Ajouter une ligne
+            </button>
+        </div>
 
-        <button type="button"
-                class="add"
-                onclick="ajouterLigne()">
-            + Ajouter une ligne
-        </button>
-
-        <!-- TOTAL -->
-
-        <div class="total">
+        <div class="total-box">
             Total : <span id="total">0.00</span> DH
         </div>
 
-        <!-- ACTIONS -->
-
-        <div class="actions">
-
-            <button type="submit" class="save">
+        <div style="display:flex; gap:10px;">
+            <button type="submit" class="btn btn-success">
                 Enregistrer la facture
             </button>
 
-            <a class="cancel"
+            <a class="btn btn-grey"
                href="<%= request.getContextPath() %>/factures">
                 Annuler
             </a>
-
         </div>
 
     </form>
@@ -257,48 +134,15 @@
     function ajouterLigne() {
 
         const tbody = document.getElementById("lignes");
-
         const ligne = document.createElement("tr");
-
         ligne.className = "ligne";
 
-        ligne.innerHTML = `
-            <td>
-                <input type="text"
-                       name="designation"
-                       placeholder="Produit / Service"
-                       required>
-            </td>
-
-            <td>
-                <input type="number"
-                       name="quantite"
-                       class="quantite"
-                       min="1"
-                       value="1"
-                       required>
-            </td>
-
-            <td>
-                <input type="number"
-                       name="prixUnitaire"
-                       class="prix"
-                       min="0.01"
-                       step="0.01"
-                       placeholder="0.00"
-                       required>
-            </td>
-
-            <td class="sousTotal">0.00 DH</td>
-
-            <td>
-                <button type="button"
-                        class="delete"
-                        onclick="supprimerLigne(this)">
-                    X
-                </button>
-            </td>
-        `;
+        ligne.innerHTML =
+            '<td><input type="text" name="designation" placeholder="Produit / Service" required></td>' +
+            '<td><input type="number" name="quantite" class="quantite" min="1" value="1" required></td>' +
+            '<td><input type="number" name="prixUnitaire" class="prix" min="0.01" step="0.01" placeholder="0.00" required></td>' +
+            '<td class="sousTotal">0.00 DH</td>' +
+            '<td><button type="button" class="btn btn-danger btn-sm" onclick="supprimerLigne(this)">X</button></td>';
 
         tbody.appendChild(ligne);
         calculerTotal();
@@ -320,31 +164,22 @@
 
         let total = 0;
 
-        document.querySelectorAll(".ligne").forEach(ligne => {
+        document.querySelectorAll(".ligne").forEach(function (ligne) {
 
-            const quantite =
-                parseFloat(ligne.querySelector(".quantite").value) || 0;
-
-            const prix =
-                parseFloat(ligne.querySelector(".prix").value) || 0;
-
+            const quantite = parseFloat(ligne.querySelector(".quantite").value) || 0;
+            const prix = parseFloat(ligne.querySelector(".prix").value) || 0;
             const sousTotal = quantite * prix;
 
-            ligne.querySelector(".sousTotal").textContent =
-                sousTotal.toFixed(2) + " DH";
-
+            ligne.querySelector(".sousTotal").textContent = sousTotal.toFixed(2) + " DH";
             total += sousTotal;
         });
 
-        document.getElementById("total").textContent =
-            total.toFixed(2);
+        document.getElementById("total").textContent = total.toFixed(2);
     }
 
-    document.addEventListener("input", function(e) {
-
+    document.addEventListener("input", function (e) {
         if (e.target.classList.contains("quantite") ||
             e.target.classList.contains("prix")) {
-
             calculerTotal();
         }
     });
@@ -355,5 +190,4 @@
 
 </script>
 
-</body>
-</html>
+<%@ include file="/includes/footer.jspf" %>
