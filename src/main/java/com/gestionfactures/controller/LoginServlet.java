@@ -53,7 +53,7 @@ public class LoginServlet extends HttpServlet {
 
                 // Rediriger vers la liste des factures
                 response.sendRedirect(
-                        request.getContextPath() + "/factures"
+                        request.getContextPath() + "/accueil"
                 );
 
             } else {

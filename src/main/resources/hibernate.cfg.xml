@@ -12,11 +12,11 @@
         </property>
 
         <property name="hibernate.connection.url">
-            jdbc:mysql://localhost:3306/gestion_factures
+            jdbc:mysql://localhost:3306/gestionFactures
         </property>
 
         <property name="hibernate.connection.username">root</property>
-        <property name="hibernate.connection.password">ghihaj</property>
+        <property name="hibernate.connection.password">hajar12345</property>
 
         <!-- Dialecte MySQL -->
         <property name="hibernate.dialect">

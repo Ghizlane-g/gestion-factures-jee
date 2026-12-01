@@ -2,6 +2,6 @@
 
 <%
     response.sendRedirect(
-        request.getContextPath() + "/login"
+        request.getContextPath() + "/views/auth/login.jsp"
     );
 %>

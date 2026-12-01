@@ -167,15 +167,15 @@
 
 <aside class="sidebar">
     <div class="brand">
-        <div class="brand-icon">🧾</div>
+        <div class="brand-icon"></div>
         <div>Gestion<br>des Factures</div>
     </div>
     <nav>
-        <a href="<%= request.getContextPath() %>/accueil"  class="<%= "accueil".equals(active)  ? "active" : "" %>">🏠 Accueil</a>
-        <a href="<%= request.getContextPath() %>/clients"  class="<%= "clients".equals(active)  ? "active" : "" %>">👥 Clients</a>
-        <a href="<%= request.getContextPath() %>/factures" class="<%= "factures".equals(active) ? "active" : "" %>">📄 Factures</a>
-        <a href="<%= request.getContextPath() %>/rapports" class="<%= "rapports".equals(active) ? "active" : "" %>">📊 Rapports</a>
-        <a href="<%= request.getContextPath() %>/logout">🚪 Déconnexion</a>
+        <a href="<%= request.getContextPath() %>/accueil"  class="<%= "accueil".equals(active)  ? "active" : "" %>"> Accueil</a>
+        <a href="<%= request.getContextPath() %>/clients"  class="<%= "clients".equals(active)  ? "active" : "" %>"> Clients</a>
+        <a href="<%= request.getContextPath() %>/factures" class="<%= "factures".equals(active) ? "active" : "" %>"> Factures</a>
+
+        <a href="<%= request.getContextPath() %>/logout">Deconnexion</a>
     </nav>
 </aside>
 
@@ -183,7 +183,7 @@
     <header class="topbar">
         <h2><%= pageTitle %></h2>
         <div class="user">
-            <span class="avatar">👤</span>
+            <span class="avatar"></span>
             Bonjour, ${empty sessionScope.employe ? 'Utilisateur' : sessionScope.employe.prenom}
         </div>
     </header>
