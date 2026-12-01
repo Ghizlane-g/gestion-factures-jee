@@ -11,7 +11,7 @@ public class Client {
     @Id // Clé primaire de la table
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     // MySQL génère automatiquement l'identifiant (AUTO_INCREMENT)
-    private Long id;
+    private int id;
 
     private String nom;
     private String prenom;
@@ -46,11 +46,11 @@ public class Client {
     }
 
     // Getters et setters
-    public Long getId() {
+    public int getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(int id) {
         this.id = id;
     }
 

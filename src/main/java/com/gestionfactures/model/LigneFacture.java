@@ -2,6 +2,8 @@ package com.gestionfactures.model;
 
 import jakarta.persistence.*;
 
+import java.math.BigDecimal;
+
 @Entity // Entité gérée par Hibernate
 @Table(name = "lignes_facture") // Nom de la table MySQL
 public class LigneFacture {
@@ -13,7 +15,7 @@ public class LigneFacture {
 
     private String designation;
     private int quantite;
-    private double prixUnitaire;
+    private BigDecimal prixUnitaire;
 
     // Plusieurs lignes peuvent appartenir à une seule facture
     @ManyToOne
@@ -27,7 +29,7 @@ public class LigneFacture {
 
     // Constructeur avec paramètres
     public LigneFacture(String designation, int quantite,
-                        double prixUnitaire) {
+                        BigDecimal  prixUnitaire) {
         this.designation = designation;
         this.quantite = quantite;
         this.prixUnitaire = prixUnitaire;
@@ -58,11 +60,11 @@ public class LigneFacture {
         this.quantite = quantite;
     }
 
-    public double getPrixUnitaire() {
+    public BigDecimal  getPrixUnitaire() {
         return prixUnitaire;
     }
 
-    public void setPrixUnitaire(double prixUnitaire) {
+    public void setPrixUnitaire(BigDecimal prixUnitaire) {
         this.prixUnitaire = prixUnitaire;
     }
 

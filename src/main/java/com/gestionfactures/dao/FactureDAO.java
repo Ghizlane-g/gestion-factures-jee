@@ -1,4 +1,3 @@
-
 package com.gestionfactures.dao;
 
 import com.gestionfactures.model.Facture;
@@ -8,7 +7,8 @@ import org.hibernate.Session;
 import org.hibernate.Transaction;
 
 import java.util.List;
-
+import java.math.BigDecimal;
+import org.hibernate.Session;
 public class FactureDAO {
 
     // 1. Ajouter une facture
@@ -106,6 +106,17 @@ public class FactureDAO {
             }
 
             e.printStackTrace();
+        }
+    }
+    public BigDecimal calculerMontantTotal() {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+
+            BigDecimal total = session.createQuery(
+                    "SELECT SUM(l.prixUnitaire * l.quantite) FROM LigneFacture l",
+                    BigDecimal.class
+            ).uniqueResult();
+
+            return total != null ? total : BigDecimal.ZERO;
         }
     }
 }
